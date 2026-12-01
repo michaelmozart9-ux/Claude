@@ -135,6 +135,21 @@ main{padding-block:40px 80px}
 .wd.out{opacity:.25;pointer-events:none}
 .wk-arrow[disabled]{opacity:.2;cursor:default}
 @media (max-width:760px){.obj,.rgrid{grid-template-columns:minmax(0,1fr)}.obj div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.count{gap:20px}}
+/* not-to-do */
+.dlist{list-style:none;margin:0;padding:0;display:grid}
+.dlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.dlist li:first-child{border-top:1px solid var(--line)}
+.dlist .dt{font-weight:500;font-size:14.5px;overflow-wrap:anywhere;min-width:0}
+.dlist .dm{grid-column:1/-1;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
+.dlist .dm .c{color:var(--down)}
+.dlist .dm .link{font-size:11.5px}
+.dlist .dn-n{min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:rgba(226,128,111,.16);color:var(--down);font-size:12px;font-weight:700;display:grid;place-items:center}
+.btn.xs{min-height:32px;padding:0 12px;font-size:12px}
+.dclean{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.dclean i{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 10px rgba(124,196,160,.6)}
+.dclean.bad i{background:var(--down);box-shadow:0 0 10px rgba(226,128,111,.6)}
+.dform{display:grid;gap:10px}
+.dform .add-row .inp{min-height:40px;padding:9px 12px}
 /* moments */
 .cine{position:fixed;inset:0;z-index:95;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(36,62,128,.42),rgba(3,5,10,.6) 68%),rgba(3,5,10,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:fade .5s ease both}
 .cine.out{animation:fadeOut .45s ease forwards}
@@ -576,6 +591,7 @@ details.rules{background:var(--s1);border:1px solid var(--line);border-radius:22
         </form>
       </div>
       <aside class="side">
+        <div class="card" id="dont"></div>
         <div class="card" id="boss"></div>
         <div class="card"><span class="cap">Streak bonus</span><p id="streakNote"></p></div>
       </aside>
@@ -616,7 +632,8 @@ details.rules{background:var(--s1);border:1px solid var(--line);border-radius:22
         <li>$LOCK moves smoothly. A mission lifts it 1% per 25 XP, eased in over four hours. Milestones ease in over three hours; a slip crashes it within twenty minutes.</li>
         <li>After three waking hours with no progress it drifts down 0.2% an hour (11pm to 7am doesn't count). Missed missions cost up to 4% at the end of the day.</li>
         <li>Major missions pay 1,000 XP and 1,000 credits when complete, and $LOCK reacts. Each prep session pays 25 XP.</li>
-        <li>XP raises your level and only drops when you admit a slip. Credits buy residences and vehicles in the vault.</li>
+        <li>The not-to-do list costs the XP you set each time you tap I did it (10 to 100), and $LOCK drops 1.5% per 25 XP within twenty minutes. Undo takes it back the same day.</li>
+        <li>XP raises your level and only drops when you slip. Credits buy residences and vehicles in the vault.</li>
         <li>You can plan future days but only complete today or earlier. On a phone, swipe a mission right to complete it.</li>
       </ul></details>
       <div class="foot"><span class="sync" id="sync2" data-s="wait"></span><button class="link" type="button" id="sndBtn">Sound on</button><button class="link" type="button" id="resetBtn">Reset all progress</button></div>
@@ -709,7 +726,7 @@ function normalize(s){if(s&&s.season!==SEASON)s=null;const f=fresh();s=Object.as
   delete s.stock.hist;delete s.stock.p;delete s.stock.ath;
   s.money=s.money||{e:[],hit:{}};s.money.e=s.money.e||[];s.money.hit=s.money.hit||{};
   if(!s.majSeeded){s.majors=Object.assign({piano:{id:"piano",title:"Piano concert",kind:"practice",date:null,target:20,ses:[],done:null,created:1},exams:{id:"exams",title:"Winter exams",kind:"study",date:null,target:30,ses:[],done:null,created:2}},s.majors||{});s.majSeeded=1}
-  s.majors=s.majors||{};
+  s.majors=s.majors||{};s.dont=s.dont||{items:{},log:{}};s.dont.items=s.dont.items||{};s.dont.log=s.dont.log||{};
   s.stock.perfect=s.stock.perfect||{};s.stock.ms=s.stock.ms||{};s.stock.next=s.stock.next||decStart();s.offer=s.offer||"";return s}
 let state=normalize(fresh());
 try{const raw=localStorage.getItem(LS);if(raw)state=normalize(JSON.parse(raw))}catch(e){}
@@ -802,6 +819,18 @@ function removeIncome(id){const i=state.money.e.findIndex(e=>e[0]===id);if(i<0)r
   const t=earned();for(const[c,,bx]of MILES)if(t<c&&state.money.hit[c]){delete state.money.hit[c];state.xp=Math.max(0,state.xp-bx);state.credits-=bx}
   move(-Math.min(25,e[1]/200+2),"undo",`Removed income entry (${eur(e[1])})`);persist();closeModal();render();toast("Income entry removed")}
 
+/* ---------- not-to-do ---------- */
+const DONT_SUGG=["Doomscrolling","Junk food","Sleeping past 9","Skipping the gym"];
+const dontPct=c=>c/25*1.5;
+function dontToday(){const L=state.dont.log[today()]||{};let xp=0,n=0;for(const a of Object.values(L))for(const e of a){xp+=e[1];n++}return{L,xp,n}}
+function slipDo(id){const it=state.dont.items[id];if(!it)return;if(phase()!=="live"){toast("The not-to-do list counts during the lock-in.",true);return}
+  const t=today(),L=state.dont.log[t]=state.dont.log[t]||{},a=L[id]=L[id]||[],before=levelOf(state.xp).level,lost=Math.min(it.cost,state.xp),pct=dontPct(it.cost);
+  a.push([Date.now(),lost,pct]);state.xp-=lost;move(-pct,"crash",`Did: ${it.title} (−${lost} XP)`);persist();render();beep("crash");
+  const after=levelOf(state.xp).level;toast(`−${lost} XP · ${it.title}`+(after<before?` · back to level ${after}`:""),true)}
+function slipUndo(id){const t=today(),a=(state.dont.log[t]||{})[id];if(!a||!a.length)return;const e=a.pop();if(!a.length)delete state.dont.log[t][id];
+  state.xp+=e[1];move((1/(1-e[2]/100)-1)*100,"undo",`Undid: ${(state.dont.items[id]||{}).title||"a slip"}`);persist();render();toast("Taken back")}
+function dontAdd(title,cost){const id="d"+Date.now().toString(36);state.dont.items[id]={id,title,cost,created:Date.now()};persist();render()}
+
 /* ---------- major missions ---------- */
 const MAJ_XP=1000,SES_XP=25;
 const sesWord=m=>m.kind==="study"?"study session":"practice session";
@@ -851,7 +880,7 @@ function tween(id,to,fmt){const el=$(id),from=shown[id];shown[id]=to;if(from===u
   const t0=performance.now(),st=n=>{if(shown[id]!==to)return;const k=Math.min(1,(n-t0)/900),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 
 /* ---------- render ---------- */
-function render(){renderTop();renderSeason();renderDial();renderMajors();renderStats();renderWeek();renderDay();renderBoss();renderMarket();renderCal();renderIncome();renderAttr();renderVault();renderView()}
+function render(){renderTop();renderSeason();renderDial();renderDont();renderMajors();renderStats();renderWeek();renderDay();renderBoss();renderMarket();renderCal();renderIncome();renderAttr();renderVault();renderView()}
 function renderTop(){const t=today(),a=decStart(),z=decEnd(),el=$("cd"),ph=phase(),n0=ph==="live"?pd(t).getDate():ph==="post"?32:0;
   $("mbar").innerHTML=Array.from({length:31},(_,i)=>`<i class="${i+1<n0?"on":i+1===n0?"now":""}"></i>`).join("");
   if(t<a){el.innerHTML=`Opens <b>1 December</b>`}
@@ -940,6 +969,16 @@ function confirmMajor(id){const m=state.majors[id];if(!m)return;if(phase()!=="li
   $("modalHost").innerHTML=`<div class="modal" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="Complete ${esc(m.title)}"><div class="sb"><span class="cap gold">Major mission</span><h3>Complete ${esc(m.title)}?</h3>
     <p>${early?`It's scheduled for ${nice(m.date)}. Only mark it done once it has actually happened. `:""}You get ${fmtN(MAJ_XP)} XP, ${fmtN(MAJ_XP)} credits and a 20% lift on $LOCK.</p>
     <div class="acts"><button class="btn" type="button" data-majyes="${m.id}">It's done</button><button class="btn ghost" type="button" data-close>Not yet</button></div></div></div></div>`}
+function renderDont(){const items=Object.values(state.dont.items).sort((a,b)=>a.created-b.created),{L,xp,n}=dontToday(),live=phase()==="live";
+  let h=`<span class="cap">Not-to-do list</span>`;
+  if(items.length)h+=`<div class="dclean${n?" bad":""}"><i></i>${!live?"Counts from 1 December":n?`Today: ${n} slip${n===1?"":"s"} · −${fmtN(xp)} XP`:"Clean today"}</div>
+    <ul class="dlist">${items.map(it=>{const c=(L[it.id]||[]).length;return `<li><span class="dt">${esc(it.title)}</span><button class="btn danger xs" type="button" data-slipdo="${it.id}">I did it</button>
+      <div class="dm"><span class="c">−${it.cost} XP each time</span>${c?`<span class="dn-n" title="Times today">${c}×</span><button class="link" type="button" data-slipundo="${it.id}">Undo</button>`:""}<button class="link" type="button" data-dontdel="${it.id}" style="margin-left:auto">Remove</button></div></li>`}).join("")}</ul>`;
+  else h+=`<p>The things you won't do this month. Tap <b>I did it</b> when you slip: it costs XP and hits $LOCK.</p><div class="chips">${DONT_SUGG.map((x,i)=>`<button type="button" class="chip" data-dontsugg="${i}">${x}</button>`).join("")}</div>`;
+  h+=`<form class="dform" id="dontForm" autocomplete="off"><div class="add-row"><input class="inp" type="text" id="dontTitle" maxlength="50" placeholder="Add something to avoid" aria-label="Habit to avoid"><button class="btn sm" type="submit">Add</button></div>
+    <fieldset class="seg"><legend class="cap">Costs</legend>${[10,25,50,100].map(v=>`<label><input type="radio" name="dcost" id="dc${v}" value="${v}"${v===25?" checked":""}><span>${v}</span></label>`).join("")}<span style="font-size:12px;color:var(--ink-3);margin-left:4px">XP</span></fieldset></form>`;
+  const keep=document.activeElement&&document.activeElement.id==="dontTitle",val=keep?$("dontTitle").value:"",cost=document.querySelector('input[name="dcost"]:checked');
+  $("dont").innerHTML=h;if(cost){const c=$("dc"+cost.value);if(c)c.checked=true}if(keep){$("dontTitle").value=val;$("dontTitle").focus()}}
 function renderStats(){const L=levelOf(state.xp),st=streakNow(),m=Math.round((multFor(today())-1)*100);
   $("sLv").textContent=L.level;$("sRank").textContent=`${rankOf(L.level)} · ${fmtN(L.into)}/${fmtN(L.need)} XP`;$("sLvBar").style.width=(L.into/L.need*100).toFixed(1)+"%";
   $("sSt").textContent=st;$("sMult").textContent=m?`days · +${m}% XP`:st===1?"day":"days";tween("sCr",state.credits,fmtN);
@@ -1163,6 +1202,10 @@ document.addEventListener("click",e=>{
   else if(d.rng){ui.range=d.rng;saveUi();renderMarket()}
   else if(d.slip){$("slipXp").value=d.slip;slipPreview()}
   else if(d.rminc)removeIncome(d.rminc);
+  else if(d.slipdo)slipDo(d.slipdo);
+  else if(d.slipundo)slipUndo(d.slipundo);
+  else if(d.dontdel){delete state.dont.items[d.dontdel];persist();render();toast("Removed from the list")}
+  else if(d.dontsugg){dontAdd(DONT_SUGG[+d.dontsugg],25)}
   else if(d.offer)openOffer();
   else if(d.plan1){ui.sel=decStart();ui.week=monOf(ui.sel);render();const s=document.querySelector(".plan");if(s)s.scrollIntoView({behavior:still?"auto":"smooth"});setTimeout(()=>$("taskTitle").focus(),400)}
   else if(d.ses)logSession(d.ses);
@@ -1198,6 +1241,7 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;
     if(id&&state.majors[id])Object.assign(state.majors[id],{title,date:dt,target:tg,kind});
     else{const nid="m"+Date.now().toString(36);state.majors[nid]={id:nid,title,kind,date:dt,target:tg,ses:[],done:null,created:Date.now()}}
     persist();closeModal();render();toast(id?"Saved":"Major mission added")}
+  else if(f.id==="dontForm"){const title=$("dontTitle").value.trim();if(!title){$("dontTitle").focus();return}dontAdd(title,+f.dcost.value);$("dontTitle").value="";$("dontTitle").focus()}
   else if(f.id==="offerForm"){state.offer=$("offerTxt").value.trim();persist();closeModal();render();toast(state.offer?"Offer saved":"Offer cleared")}
   else if(f.id==="bossForm"){const name=$("bossName").value.trim();if(!name){$("bossName").focus();return}
     state.boss[ui.week]={name,tier:f.tier.value,claimed:false};persist();render();toast("Objective set")}
