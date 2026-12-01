@@ -675,18 +675,27 @@ const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
 const dow=s=>(pd(s).getDay()+6)%7; // Mon=0
 const monOf=s=>addD(s,-dow(s));
-const today=()=>ds(new Date());
+/* The lock-in runs on Dublin time whatever the device's time zone is set to.
+   wall(ms) gives a Date whose local fields show Dublin's wall clock; real("YYYY-MM-DD") is that Dublin midnight as a timestamp. */
+const TZ="Europe/Dublin";
+const tzf=(()=>{try{return new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"})}catch(e){return null}})();
+const shiftCache=new Map();
+function shift(ms){if(!tzf)return 0;const k=Math.floor(ms/9e5);if(shiftCache.has(k))return shiftCache.get(k);const p={};for(const x of tzf.formatToParts(new Date(ms)))p[x.type]=x.value;
+  const v=Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-(ms-new Date(ms).getTimezoneOffset()*6e4))/6e4)*6e4;if(shiftCache.size>5000)shiftCache.clear();shiftCache.set(k,v);return v}
+const wall=ms=>new Date(ms+shift(ms));
+const real=str=>{const t=pd(str).getTime();return t-shift(t-shift(t))};
+const today=()=>ds(wall(Date.now()));
 const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], DOWL=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const nice=s=>{const d=pd(s);return `${MON[d.getMonth()]} ${d.getDate()}`};
-function lockYear(){const n=new Date();return n.getMonth()===0?n.getFullYear()-1:n.getFullYear()}
+function lockYear(){const n=wall(Date.now());return n.getMonth()===0?n.getFullYear()-1:n.getFullYear()}
 const decStart=()=>lockYear()+"-12-01",decEnd=()=>lockYear()+"-12-31";
 const phase=()=>{const t=today();return t<decStart()?"pre":t>decEnd()?"post":"live"};
 const inLock=d=>d>=decStart()&&d<=decEnd();
 const clampDec=d=>d<decStart()?decStart():d>decEnd()?decEnd():d;
 const lockWeek=w=>Math.round((pd(w)-pd(monOf(decStart())))/6048e5)+1;
-const stamp=ms=>{const d=new Date(ms);return `${MON[d.getMonth()]} ${d.getDate()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const stamp=ms=>{const d=wall(ms);return `${MON[d.getMonth()]} ${d.getDate()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 
 /* ---------- state (same shape as before, so saved progress carries over) ---------- */
 const SEASON="december-lock-in-"+lockYear(),LS="dli.state."+lockYear();
@@ -764,7 +773,7 @@ function move(pct,kind,label,at){const s=state.stock;s.ev.push([at||Date.now(),M
 const crashPct=n=>Math.min(60,Math.round(5+n/5));
 function settle(){if(phase()==="pre")return;const s=state.stock,t=today(),end=addD(decEnd(),1),stop=t<end?t:end;let d=s.next<decStart()?decStart():s.next,ch=false;
   while(d<stop){const ts=tasksFor(d),dn=doneOn(d),c=ts.filter(x=>dn[x.id]).length;
-    if(ts.length&&c<ts.length)move(-(1-c/ts.length)*4,"down",`Missed ${ts.length-c} of ${ts.length} on ${nice(d)}`,pd(addD(d,1)).getTime()-6e4);
+    if(ts.length&&c<ts.length)move(-(1-c/ts.length)*4,"down",`Missed ${ts.length-c} of ${ts.length} on ${nice(d)}`,real(addD(d,1))-6e4);
     d=addD(d,1);ch=true}
   if(ch){s.next=stop;persist();render()}}
 function milestones(d){const s=state.stock,ts=tasksFor(d),dn=doneOn(d);
@@ -863,7 +872,7 @@ function countTo(c){const el=$("eurNum"),dec=c%100||(shownC||0)%100;
   const step=now=>{if(shownC!==c)return;const k=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-k,3),v=Math.round(from+(c-from)*e);el.textContent=k<1&&dec?"€"+(v/100).toFixed(2):eur(v);if(k<1)requestAnimationFrame(step)};
   requestAnimationFrame(step)}
 const CHK='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>';
-function renderCount(){if(phase()!=="pre")return;const ms=Math.max(0,pd(decStart())-new Date()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+function renderCount(){if(phase()!=="pre")return;const ms=Math.max(0,real(decStart())-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
   $("count").innerHTML=`<div><b>${d}</b><span>days</span></div><div><b>${pad(h)}</b><span>hours</span></div><div><b>${pad(m)}</b><span>minutes</span></div>`}
 function majDateTxt(m){if(!m)return"";if(!m.date)return"Date not set";const dt=pd(m.date);return `${DOWL[dow(m.date)]} ${dt.getDate()} ${MONL[dt.getMonth()]}`}
 function renderSeason(){const ph=phase(),P=state.majors.piano,E=state.majors.exams;
@@ -901,7 +910,7 @@ function renderDial(){const c=earned(),p=Math.min(1,c/GOAL),done=c>=GOAL;
   const nx=MILES.find(m=>c<m[0]);
   $("gNext").textContent=nx?(c?`Next: ${nx[1].toLowerCase()}, ${eur(nx[0]-c)} away. Worth a ${nx[2]} XP bonus.`:"Every euro pays 5 XP. Reaching €1, €10, €25, €50 and €100 pays a bonus."):"You made it. Keep logging; every euro still pays 5 XP.";
   $("incMini").innerHTML=state.money.e.slice(-3).reverse().map(incRow).join("")}
-const incRow=e=>`<li><b class="num">+${eur(e[1])}</b><span class="fl">${esc(e[2]||"Income")}</span><span class="ft">${nice(ds(new Date(e[3])))}</span><button type="button" class="rm" data-rminc="${e[0]}" aria-label="Remove ${eur(e[1])} entry">${ic("x")}</button></li>`;
+const incRow=e=>`<li><b class="num">+${eur(e[1])}</b><span class="fl">${esc(e[2]||"Income")}</span><span class="ft">${nice(ds(wall(e[3])))}</span><button type="button" class="rm" data-rminc="${e[0]}" aria-label="Remove ${eur(e[1])} entry">${ic("x")}</button></li>`;
 function renderMajors(){const t=today();
   $("majors").innerHTML=majList().map(m=>{const n=m.ses.length,pct=Math.min(100,n/m.target*100);
     let when;if(!m.date)when=`Date not set · <button class="link" type="button" data-majedit="${m.id}">Set the date</button>`;
@@ -909,7 +918,7 @@ function renderMajors(){const t=today();
     return `<article class="maj${m.done?" done":""}"><div class="maj-top"><div><span class="cap gold">Major mission</span><h4>${esc(m.title)}</h4></div><div class="maj-xp"><b class="num">${m.done?"✓":fmtN(MAJ_XP)}</b><span>${m.done?"COMPLETE":"XP"}</span></div></div>
       <div class="maj-when">${when}</div>
       <div style="display:grid;gap:8px"><div class="kv num"><span>${n} of ${m.target} ${sesWord(m)}s</span><span>+${SES_XP} XP each</span></div><div class="pbar"><i style="width:${pct}%"></i></div></div>
-      <div class="maj-act">${m.done?`<p class="gold" style="margin:0;font-size:13.5px">Done on ${nice(ds(new Date(m.done)))}. +${fmtN(MAJ_XP)} XP collected.</p>`
+      <div class="maj-act">${m.done?`<p class="gold" style="margin:0;font-size:13.5px">Done on ${nice(ds(wall(m.done)))}. +${fmtN(MAJ_XP)} XP collected.</p>`
         :phase()==="live"?`<button class="btn ghost sm" type="button" data-ses="${m.id}">Log ${sesWord(m)}</button><button class="btn sm" type="button" data-majdone="${m.id}">Complete · +${fmtN(MAJ_XP)} XP</button>`
         :`<p style="margin:0;font-size:13px;color:var(--ink-2)">${phase()==="pre"?"Prep sessions count from 1 December.":"The lock-in has ended."}</p>`}
         <button class="link maj-edit" type="button" data-majedit="${m.id}">Edit</button></div></article>`}).join("")
@@ -974,16 +983,16 @@ const pctTxt=v=>(v>=0?"+":"−")+Math.abs(v).toFixed(2)+"%";
 const HR=36e5,STEP=6e5,QUIET=3*HR,DRIFT=.002;
 const RAMP={up:4*HR,mile:3*HR,down:4*HR,undo:900e3,crash:1200e3,jump:90e3};
 const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
-const awake=ms=>{const h=new Date(ms).getHours();return h>=7&&h<23};
+const awake=ms=>{const h=wall(ms).getHours();return h>=7&&h<23};
 let SER=null,serKey="";
-function buildSeries(){const L=pd(decStart()).getTime(),end=Math.min(Date.now(),pd(addD(decEnd(),1)).getTime()),key=state.updatedAt+"|"+state.stock.ev.length+"|"+Math.floor(end/6e4);
+function buildSeries(){const L=real(decStart()),end=Math.min(Date.now(),real(addD(decEnd(),1))),key=state.updatedAt+"|"+state.stock.ev.length+"|"+Math.floor(end/6e4);
   if(SER&&serKey===key)return SER;serKey=key;
   if(end<=L)return SER={T:[L],P:[100],drift:{},ath:100,now:100,pending:0,quiet:0,L,end:L};
   const E=state.stock.ev.filter(e=>e[0]>=L-HR).sort((a,b)=>a[0]-b[0]),act=E.filter(e=>e[2]==="up"||e[2]==="mile"||e[2]==="jump").map(e=>e[0]);
   const T=[],P=[],drift={},open=[],ln=Math.log(1-DRIFT);let done=1,ai=0,ei=0,last=L,hrs=0,ath=100,tp=L,f=1;
   for(let t=L;;t=Math.min(t+STEP,end)){
     while(ai<act.length&&act[ai]<=t)last=act[ai++];
-    const dt=t-tp;if(dt>0&&t-last>QUIET&&awake(t)){hrs+=dt/HR;const k=ds(new Date(t-1));drift[k]=(drift[k]||0)+dt/HR}
+    const dt=t-tp;if(dt>0&&t-last>QUIET&&awake(t)){hrs+=dt/HR;const k=ds(wall(t-1));drift[k]=(drift[k]||0)+dt/HR}
     while(ei<E.length&&E[ei][0]<=t)open.push(E[ei++]);
     f=1;for(let i=open.length-1;i>=0;i--){const e=open[i],k=ease((t-e[0])/(RAMP[e[2]]||HR));if(k>=1){done*=1+e[1]/100;open.splice(i,1)}else f*=1+e[1]/100*k}
     const p=Math.max(1,100*done*f*Math.exp(hrs*ln));T.push(t);P.push(p);if(p>ath)ath=p;tp=t;if(t>=end)break}
@@ -1006,7 +1015,7 @@ function renderMarket(){const ph=phase(),S=buildSeries(),now=S.end,p=S.now;
     :S.quiet>QUIET/HR&&awake(Date.now())?`<span class="dn">▼</span> Drifting: ${S.quiet.toFixed(1)} h without progress`:`<span class="up">●</span> Steady`;
   // feed: events plus daily quiet-hour drift
   const items=state.stock.ev.map(e=>({t:e[0],pct:e[1],label:e[3]}));
-  for(const[d,h]of Object.entries(S.drift))if(h>.05)items.push({t:Math.min(pd(addD(d,1)).getTime()-1,now),pct:(Math.pow(1-DRIFT,h)-1)*100,label:d===today()?`Quiet hours today · ${h.toFixed(1)} h without progress`:`Quiet hours on ${nice(d)} · ${h.toFixed(1)} h`});
+  for(const[d,h]of Object.entries(S.drift))if(h>.05)items.push({t:Math.min(real(addD(d,1))-1,now),pct:(Math.pow(1-DRIFT,h)-1)*100,label:d===today()?`Quiet hours today · ${h.toFixed(1)} h without progress`:`Quiet hours on ${nice(d)} · ${h.toFixed(1)} h`});
   items.sort((a,b)=>b.t-a.t);const top=items.slice(0,12);if(top.length<12)top.push({t:S.L,ipo:1,label:"Listed on 1 December at 100.00"});
   $("feed").innerHTML=top.map(e=>`<li><b class="num ${e.ipo?"gold":e.pct>=0?"up":"dn"}">${e.ipo?"Listed":pctTxt(e.pct)}</b><span class="fl">${esc(e.label)}</span><span class="ft">${stamp(e.t)}</span></li>`).join("");
   if(ui.view!=="market")return; // the chart needs a visible width; it draws when Market opens
@@ -1018,7 +1027,7 @@ function renderMarket(){const ph=phase(),S=buildSeries(),now=S.end,p=S.now;
   let d="";pts.forEach((q,k)=>{d+=(k?"L":"M")+X(q[0]).toFixed(1)+" "+Y(q[1]).toFixed(1)});
   let g="";for(let i=0;i<4;i++){const v=lo+padY+(hi-lo-2*padY)*i/3,y=Y(v).toFixed(1);g+=`<line x1="0" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(170,190,230,.06)"/><text x="${W-pr+12}" y="${+y+4}">${v.toFixed(2)}</text>`}
   const marks=state.stock.ev.filter(e=>(e[2]==="mile"||e[2]==="crash"||e[2]==="jump")&&e[0]>=t0&&e[0]<=now).map(e=>{const te=Math.min(now,e[0]+RAMP[e[2]]);return `<circle cx="${X(te).toFixed(1)}" cy="${Y(valAt(S,te)).toFixed(1)}" r="3.5" fill="${e[2]==="crash"?"var(--down)":"var(--gold)"}" stroke="var(--bg)" stroke-width="2"${e[2]==="jump"?' r="5.5"':""}/>`}).join("");
-  const sd=new Date(t0);
+  const sd=wall(t0);
   host.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="mkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hex}" stop-opacity=".18"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></linearGradient></defs>
     ${g}<path d="${d}L${X(now).toFixed(1)} ${H-pb}L0 ${H-pb}Z" fill="url(#mkG)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${marks}
     <circle cx="${X(now).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="4" fill="${col}" stroke="var(--bg)" stroke-width="2"><animate attributeName="r" values="4;6;4" dur="2.4s" repeatCount="indefinite"/></circle>
@@ -1032,7 +1041,7 @@ function chartHover(e){const c=chartCtx,host=$("chart"),tip=$("mkTip"),ln=$("mkX
   ln.setAttribute("x1",x);ln.setAttribute("x2",x);ln.setAttribute("visibility","visible");dot.setAttribute("cx",x);dot.setAttribute("cy",y);dot.setAttribute("visibility","visible");
   tip.innerHTML=`<b class="num">${v.toFixed(2)}</b>${near?`<span><span class="${near[1]>=0?"up":"dn"}">${pctTxt(near[1])}</span> ${esc(near[3])}</span>`:""}<span style="color:var(--ink-3)">${stamp(t)}</span>`;
   tip.hidden=false;const sx=x/c.W*r.width,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(r.width-tw,sx<r.width/2?sx+14:sx-tw-14))+"px"}
-function renderCal(){const a=decStart(),t=today(),cash={},ev={};for(const e of state.money.e)cash[ds(new Date(e[3]))]=1;for(const m of Object.values(state.majors))if(m.date)ev[m.date]=m.title;
+function renderCal(){const a=decStart(),t=today(),cash={},ev={};for(const e of state.money.e)cash[ds(wall(e[3]))]=1;for(const m of Object.values(state.majors))if(m.date)ev[m.date]=m.title;
   let h=DOW.map(d=>`<span class="dw">${d[0]}</span>`).join("")+`<span></span>`.repeat(dow(a));let full=0,past=0;
   for(let i=0;i<31;i++){const d=addD(a,i),ts=tasksFor(d),dn=doneOn(d),k=ts.filter(x=>dn[x.id]).length;
     const cls=ts.length&&k===ts.length?"full":k?"part":d<t?"miss":"";if(cls==="full")full++;if(d<=t)past++;
