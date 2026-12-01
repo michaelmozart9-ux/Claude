@@ -212,6 +212,23 @@ Object.entries(RGRID).forEach(([r, vals]) => vals.forEach((n, ci) => {
   if (/No god/.test(n)) a.push("none");
   RELIGIONS.push({n, d:`${RCATS[ci]} of ${r}`, r, c:RCATS[ci], a});
 }));
+const VERB_TABLE = [
+  ["Abair (say)", [["Dúirt mé","I said"],["Dúirt tú / sé / sí","You / he / she said"],["Dúramar","We said"],["Dúirt sibh / siad","You (plural) / they said"],["An ndúirt sé?","Did he say?"],["Ní dúirt sé","He didn't say"]]],
+  ["Bí (be)", [["Bhí mé","I was"],["Bhí tú / sé / sí","You were / he was / she was"],["Bhíomar","We were"],["Bhí sibh / siad","You (plural) / they were"],["An raibh mé?","Was I?"],["Ní raibh mé","I wasn't"]]],
+  ["Déan (do / make)", [["Rinne mé","I did / made"],["Rinne tú / sé / sí","You / he / she did"],["Rinneamar","We did"],["Rinne sibh / siad","You (plural) / they did"],["An ndearna siad?","Did they do?"],["Ní dhearna siad","They didn't do"]]],
+  ["Faigh (get)", [["Fuair mé","I got"],["Fuair tú / sé / sí","You / he / she got"],["Fuaireamar","We got"],["Fuair sibh / siad","You (plural) / they got"],["An bhfuair tú?","Did you get?"],["Ní bhfuair tú","You didn't get"]]],
+  ["Feic (see)", [["Chonaic mé","I saw"],["Chonaic tú / sé / sí","You / he / she saw"],["Chonaiceamar","We saw"],["Chonaic sibh / siad","You (plural) / they saw"],["An bhfaca sí?","Did she see?"],["Ní fhaca sí","She didn't see"]]],
+  ["Téigh (go)", [["Chuaigh mé","I went"],["Chuaigh tú / sé / sí","You / he / she went"],["Chuamar","We went"],["Chuaigh sibh / siad","You (plural) / they went"],["An ndeachaigh tú?","Did you go?"],["Ní dheachaigh tú","You didn't go"]]]
+];
+const VFORMS = ["I","You / he / she","We","You (plural) / they","Question","Negative"];
+const VERBS = [];
+VERB_TABLE.forEach(([r, rows]) => rows.forEach(([n, d], ci) => {
+  const clean = n.replace("?", "");
+  const parts = clean.split(" / ").map(x => x.trim());
+  const stem = parts[0].split(" ").slice(0, -1).join(" ");
+  const a = [clean, parts.join("/"), parts[0], ...parts.slice(1).map(p => stem + " " + p)];
+  VERBS.push({n, d, r, c:VFORMS[ci], a});
+}));
 const RELIGION_LABELS = {name:"Answer", def:"Question", nameWord:"answer", defWord:"question"};
 const POETIC_LABELS = {name:"Name", def:"Definition", nameWord:"name", defWord:"definition"};
 const IRISH_LABELS = {name:"Irish", def:"English", nameWord:"Irish", defWord:"English"};
@@ -222,12 +239,14 @@ const DECKS = {
     sub:"The classroom. Test both ways: English → Irish and Irish → English."},
   "abhair": {title:"Subjects", tileSub:"Ábhair", parent:"irish", items:ABHAIR, L:IRISH_LABELS, store:"rh-abhair",
     sub:"School subjects. Test both ways: English → Irish and Irish → English."},
+  "briathra": {title:"Irregular Verbs", tileSub:"Past tense (aimsir chaite)", parent:"irish", items:VERBS, L:IRISH_LABELS, store:"rh-briathra", grid:true, countWord:"verb forms", gridLabel:"d",
+    sub:"Six irregular verbs in the past tense: I, you/he/she, we, you (plural)/they, the question and the negative. Test both ways."},
   "world-religions": {title:"World Religions", tileSub:"5 religions", parent:"religion", items:RELIGIONS, L:RELIGION_LABELS, store:"rh-world-religions", grid:true,
     sub:"Symbol, founder, sacred text, place of worship, god(s) and pilgrimage for each religion. Test both ways."}
 };
 const SUBJECTS = {
   english: {title:"English", decks:["poetic-techniques"]},
-  irish: {title:"Irish", decks:["seomra-ranga","abhair"]},
+  irish: {title:"Irish", decks:["seomra-ranga","abhair","briathra"]},
   religion: {title:"Religion", decks:["world-religions"]}
 };
 
@@ -282,7 +301,7 @@ function renderLearn(){
     $("learnList").innerHTML = rs.map(r => `
       <article class="entry">
         <div class="name">${esc(r)}</div>
-        ${T.filter(t => t.r === r).map(t => `<div class="field ${c === "name" ? "covered" : ""}"><small>${esc(t.c)}</small>${esc(t.n)}</div>`).join("")}
+        ${T.filter(t => t.r === r).map(t => `<div class="field ${c === "name" ? "covered" : ""}"><small>${esc(D.gridLabel === "d" ? t.d : t.c)}</small>${esc(t.n)}</div>`).join("")}
       </article>`).join("");
     return;
   }
@@ -494,7 +513,7 @@ function route(){
   } else if (subj){
     $("crumbs").innerHTML = crumb([["Home","#"],[subj.title]]);
     $("menuTitle").textContent = subj.title; $("menuSub").textContent = "What do you want to study?";
-    $("menuTiles").innerHTML = subj.decks.map(id => { const d = DECKS[id]; return tile("#"+id, d.title, `${d.tileSub ? d.tileSub + " · " : ""}${d.items.length} ${d.grid ? "facts" : d.L.name === "Name" ? "terms" : "words"} · ${memorised(d)} memorised`); }).join("");
+    $("menuTiles").innerHTML = subj.decks.map(id => { const d = DECKS[id]; return tile("#"+id, d.title, `${d.tileSub ? d.tileSub + " · " : ""}${d.items.length} ${d.countWord || (d.grid ? "facts" : "")} ${d.countWord || d.grid ? "" : d.L.name === "Name" ? "terms" : "words"} · ${memorised(d)} memorised`); }).join("");
   } else {
     $("crumbs").innerHTML = "";
     $("menuTitle").textContent = "Revision Hub"; $("menuSub").textContent = "Pick a subject.";
