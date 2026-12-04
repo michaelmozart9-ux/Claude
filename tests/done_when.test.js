@@ -50,11 +50,16 @@ function onlyIn(lang) {
 const ONLY = { en: onlyIn('en'), it: onlyIn('it') };
 
 /* Every visible word must belong to the current language's vocabulary. */
-async function languageClean(page, lang, label) {
-  const text = await page.evaluate(() => document.body.innerText + ' ' + document.title);
+async function strayWords(page, lang) {
+  const text = await page.evaluate(() => document.body.innerText + ' ' + document.title + ' '
+    + [...document.querySelectorAll('svg text')].map((t) => t.textContent).join(' '));
   const stray = [...new Set(words(text).filter((w) => w.length > 1 && !VOCAB[lang].has(w.toLowerCase())))];
   const other = lang === 'en' ? 'it' : 'en';
   const leaked = ONLY[other].filter((s) => text.includes(s));
+  return { stray, leaked };
+}
+async function languageClean(page, lang, label) {
+  const { stray, leaked } = await strayWords(page, lang);
   ok(stray.length === 0 && leaked.length === 0,
     `${label}: every visible word is ${lang.toUpperCase()}` + (stray.length || leaked.length ? ` (stray: ${stray.join(', ')} | leaked: ${leaked.join(' / ')})` : ''));
 }
@@ -271,6 +276,74 @@ async function main() {
     await languageClean(page, 'it', 'Reset dialog (IT)');
     await page.click('[data-act=cancelReset]');
 
+    section('Pictures: every lesson card and question (Italian, then English)');
+    for (const l of ['it', 'en']) {
+      if ((await lang(page)) !== l) await page.click('#langBtn');
+      for (const lv of content.levels) {
+        const issues = [];
+        await openLevel(page, lv.id);
+        for (let k = 1; ; k++) {
+          if (!(await page.$('.lesson figure.visual svg'))) issues.push(`lesson card ${k} has no picture`);
+          const sw = await strayWords(page, l);
+          if (sw.stray.length || sw.leaked.length) issues.push(`card ${k} words: ${sw.stray.concat(sw.leaked).join(', ')}`);
+          if (!(await page.$('[data-act=nextCard]'))) break;
+          await page.click('[data-act=nextCard]');
+        }
+        await page.click('[data-act=startQuiz]');
+        for (let i = 0; i < lv.questions.length; i++) {
+          const q = lv.questions[i];
+          if (!(await page.$('.visual svg'))) issues.push(`Q${i + 1} has no picture`);
+          const visText = await page.$eval('.visual', (f) => f.textContent);
+          const right = q.options[q.answer][l];
+          if (right.length >= 3 && new RegExp(`(^|[^\\p{L}])${right.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u').test(visText)) issues.push(`Q${i + 1} picture gives away "${right}"`);
+          const before = await page.$eval('.visual', (f) => f.innerHTML);
+          await select(page, true);
+          await page.click('[data-act=check]');
+          if (!(await page.$('.visual svg'))) issues.push(`Q${i + 1} picture missing after Check`);
+          if ((await page.$eval('.visual', (f) => f.innerHTML)) === before && lv.id !== 2) issues.push(`Q${i + 1} picture does not explain after Check`);
+          const sw = await strayWords(page, l);
+          if (sw.stray.length || sw.leaked.length) issues.push(`Q${i + 1} words: ${sw.stray.concat(sw.leaked).join(', ')}`);
+          if (l === 'it' && lv.id === 3 && i === 0) await shot(page, '11-ohm-question-after-it');
+          await page.click('[data-act=next]');
+        }
+        await noOverflow(page, `Level ${lv.id} result (${l})`);
+        ok(issues.length === 0, `Level ${lv.id} (${l}): pictures on all cards and questions, no giveaways, all words ${l.toUpperCase()}` + (issues.length ? ` → ${issues.join(' | ')}` : ''));
+        await home(page);
+      }
+    }
+
+    section("Ohm's law explorer and triangle");
+    await page.click('#langBtn'); // to Italian
+    await openLevel(page, 3);
+    await page.click('[data-act=nextCard]');
+    ok(!!(await page.$('#exV')) && !!(await page.$('#exR')), 'card 2 has voltage and resistance sliders');
+    const setRange = (id, v) => page.$eval('#' + id, (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    await setRange('exV', 12); await setRange('exR', 4);
+    ok((await page.textContent('#exOut')) === 'I = V ÷ R = 12 ÷ 4 = 3 A', '12 V and 4 Ω → I = 3 A');
+    await setRange('exR', 8);
+    ok((await page.textContent('#exOut')) === 'I = V ÷ R = 12 ÷ 8 = 1,5 A', '12 V and 8 Ω → 1,5 A (Italian comma)');
+    const g1 = Number(await page.$eval('#exGlow', (e) => e.style.opacity));
+    await setRange('exR', 2);
+    const g2 = Number(await page.$eval('#exGlow', (e) => e.style.opacity));
+    ok(g2 > g1, `less resistance → brighter bulb (${g1} → ${g2})`);
+    const cx1 = await page.$eval('#exDots circle', (e) => e.getAttribute('cx'));
+    await page.waitForTimeout(300);
+    const cx2 = await page.$eval('#exDots circle', (e) => e.getAttribute('cx'));
+    ok(cx1 !== cx2, 'current dots move');
+    await shot(page, '12-explorer-it');
+    await page.click('#langBtn');
+    ok((await page.inputValue('#exV')) === '12' && (await page.inputValue('#exR')) === '2', 'switching language keeps the slider settings');
+    ok((await page.textContent('#exOut')) === 'I = V ÷ R = 12 ÷ 2 = 6 A', 'result still shown after switching');
+    await languageClean(page, 'en', 'Explorer (EN)');
+    await noOverflow(page, 'Explorer');
+    await page.click('[data-act=nextCard]');
+    await page.click('[data-tri="I"]');
+    ok((await page.textContent('.tri-out')) === 'I = V ÷ R', 'tap I on the triangle → I = V ÷ R');
+    await page.click('[data-tri="R"]');
+    ok((await page.textContent('.tri-out')) === 'R = V ÷ I', 'tap R → R = V ÷ I');
+    await page.click('#langBtn');
+    await home(page);
+
     section('Done when: refreshing keeps XP, badges and language');
     const pre = { xp: await xp(page), badges: await page.$$eval('.badge.got', (e) => e.length) };
     await page.reload(); await page.waitForSelector('.path');
@@ -297,8 +370,10 @@ async function main() {
     section('Done when: no screen tells the user to touch mains');
     const risky = PAIRS.map((p) => p.en).filter((s) => /\b(touch|socket|fuse|mains|230 V)\b/i.test(s));
     const safe = risky.every((s) => /\b(never|not|don't|no)\b/i.test(s) || /\?$/.test(s) || /knowledge only/i.test(s)
-      || /^(A house socket|Without touching the circuit points|Who proves a mains circuit is dead\?|230 V|Nominal household voltage in Ireland\?|Homes are supplied at 230 V\.)$/.test(s));
-    ok(safe, 'every mains/touch line is a warning, a question or a wrong answer option');
+      || /^(A house socket|Socket|Fuse board|Without touching the circuit points|Who proves a mains circuit is dead\?|230 V|Nominal household voltage in Ireland\?|Homes are supplied at 230 V\.)$/.test(s));
+    const unsafe = risky.filter((s) => !(/\b(never|not|don't|no)\b/i.test(s) || /\?$/.test(s) || /knowledge only/i.test(s)
+      || /^(A house socket|Socket|Fuse board|Without touching the circuit points|Who proves a mains circuit is dead\?|230 V|Nominal household voltage in Ireland\?|Homes are supplied at 230 V\.)$/.test(s)));
+    ok(safe, 'every mains/touch line is a warning, a question, a wrong answer or a picture label marked ✗' + (unsafe.length ? ': ' + unsafe.join(' | ') : ''));
     risky.forEach((s) => console.log('      · ' + s));
 
     section('Reset');

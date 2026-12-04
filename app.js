@@ -96,6 +96,7 @@
   const starsHtml = (n) => `<span class="stars" aria-label="${n}/3">${'★'.repeat(n)}${'☆'.repeat(3 - n)}</span>`;
   const heartsHtml = (n) => `<span class="hearts-icons">${'♥'.repeat(Math.max(0, n))}${'♡'.repeat(HEARTS - Math.max(0, n))}</span>`;
   const level = () => getLevel(run.levelId);
+  const visCtx = () => ({ L, t, num, esc, render, state: run ? run.vis : {} });
 
   function newRun(id) {
     const lv = getLevel(id);
@@ -114,6 +115,7 @@
       replay: levelRec(id).passed,
       xpGained: 0,
       notice: null,
+      vis: {}, // state of interactive pictures (kept when the language changes)
     };
   }
 
@@ -133,6 +135,7 @@
     langBtn.textContent = L('langToggle');
     const screen = SCREENS[view.name] || SCREENS.map;
     app.innerHTML = screen();
+    SparkVisuals.mount(app, visCtx());
     streakPop = false;
     renderModal();
     renderToast();
@@ -309,12 +312,18 @@
   };
 
   function lessonScreen(lv) {
-    const n = lv.lessons.length;
-    const i = run.card;
-    const dots = lv.lessons.map((_, k) => `<span class="dot${k === i ? ' on' : ''}"></span>`).join('');
+    const list = SparkVisuals.cards(lv);
+    const n = list.length;
+    const i = Math.min(run.card, n - 1);
+    const card = list[i];
+    const text = typeof card.src === 'number' ? t(lv.lessons[card.src]) : L(card.src);
+    const dots = list.map((_, k) => `<span class="dot${k === i ? ' on' : ''}"></span>`).join('');
     return `${levelHead(lv)}
       ${run.notice ? `<div class="notice">💔 ${E(run.notice)}</div>` : ''}
-      <section class="card lesson"><div class="count">${i + 1} / ${n}</div><p>${esc(t(lv.lessons[i]))}</p></section>
+      <section class="card lesson"><div class="count">${i + 1} / ${n}</div>
+        ${SparkVisuals.interactive(card.vis) ? `<p>${esc(text)}</p>` : ''}
+        ${card.vis ? SparkVisuals.figure(visCtx(), card.vis, card.params, true) : ''}
+        ${SparkVisuals.interactive(card.vis) ? '' : `<p>${esc(text)}</p>`}${card.sub ? `<p class="sub">${E(card.sub)}</p>` : ''}</section>
       <div class="dots">${dots}</div>
       <div class="actions">
         ${i > 0 ? `<button type="button" class="btn ghost" data-act="prevCard" aria-label="←">←</button>` : ''}
@@ -329,6 +338,7 @@
     const qi = run.q;
     const q = lv.questions[qi];
     const done = qi + (run.checked ? 1 : 0);
+    const qVis = SparkVisuals.question(lv.id, qi);
     const opts = run.orders[qi].map((oi, di) => {
       let cls = 'opt';
       if (run.selected === di) cls += ' sel';
@@ -348,6 +358,7 @@
       </div>
       <div class="bar"><span style="width:${(done / total) * 100}%"></span></div>
       <h2 class="question">${esc(t(q.q))}</h2>
+      ${qVis ? SparkVisuals.figure(visCtx(), qVis.vis, qVis.params, run.checked) : ''}
       <div class="options">${opts}</div>
       ${fb}
       <div class="actions">${run.checked
@@ -506,7 +517,7 @@
       go('run');
     },
     prevCard() { if (run && run.card > 0) { run.card--; render(); } },
-    nextCard() { if (run && run.card < level().lessons.length - 1) { run.card++; render(); } },
+    nextCard() { if (run && run.card < SparkVisuals.cards(level()).length - 1) { run.card++; render(); } },
     startQuiz() { if (!run) return; run.phase = 'quiz'; run.notice = null; go('run'); },
     pick(d) { if (!run || run.phase !== 'quiz' || run.checked) return; run.selected = Number(d.i); render(); },
     check() {

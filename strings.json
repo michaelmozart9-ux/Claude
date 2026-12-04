@@ -58,5 +58,89 @@
  "wireGY": { "en": "Green/yellow", "it": "Giallo/verde" },
  "termLine": { "en": "Line (live)", "it": "Fase" },
  "termNeutral": { "en": "Neutral", "it": "Neutro" },
- "termEarth": { "en": "Earth", "it": "Terra" }
+ "termEarth": { "en": "Earth", "it": "Terra" },
+
+ "cardAnalogy": {
+  "en": "Picture water in a pipe. The battery is a pump that pushes (voltage). The moving water is the current. A narrow part of the pipe is the resistance: it slows the flow.",
+  "it": "Immagina l'acqua in un tubo. La batteria è una pompa che spinge (tensione). L'acqua che si muove è la corrente. Un tratto stretto del tubo è la resistenza: rallenta il flusso."
+ },
+ "cardOhmIdea": {
+  "en": "Ohm's law links push, flow and resistance. More push (V) gives more current. More resistance (R) gives less current.",
+  "it": "La legge di Ohm collega spinta, flusso e resistenza. Più spinta (V) dà più corrente. Più resistenza (R) dà meno corrente."
+ },
+ "cardOhmTry": {
+  "en": "Try it: move the sliders. Watch how fast the current flows and how bright the bulb gets.",
+  "it": "Prova: muovi i cursori. Guarda quanto scorre veloce la corrente e quanto si accende la lampadina."
+ },
+ "cardOhmTriangle": {
+  "en": "Triangle trick: cover the letter you want. Side by side means ×. One above the other means ÷.",
+  "it": "Il trucco del triangolo: copri la lettera che cerchi. Affiancate significa ×. Una sopra l'altra significa ÷."
+ },
+ "cardOhmExample": {
+  "en": "Example: a 6 V battery and a 2 Ω resistor. Current = push ÷ resistance = 6 ÷ 2 = 3 A.",
+  "it": "Esempio: una batteria da 6 V e un resistore da 2 Ω. Corrente = spinta ÷ resistenza = 6 ÷ 2 = 3 A."
+ },
+
+ "vBattery": { "en": "Battery", "it": "Batteria" },
+ "vResistor": { "en": "Resistor", "it": "Resistore" },
+ "vSwitchOff": { "en": "OFF", "it": "SPENTO" },
+ "vLive": { "en": "Still live!", "it": "Ancora in tensione!" },
+ "vDanger": { "en": "Danger", "it": "Pericolo" },
+ "vSafe": { "en": "Safe", "it": "Sicuro" },
+ "vSocket": { "en": "Socket", "it": "Presa" },
+ "vFuseBoard": { "en": "Fuse board", "it": "Quadro elettrico" },
+ "vWiring": { "en": "Wiring", "it": "Impianto" },
+ "vWater": { "en": "Water", "it": "Acqua" },
+ "vElectricity": { "en": "Electricity", "it": "Elettricità" },
+ "vEmergency": { "en": "Emergency", "it": "Emergenza" },
+ "vFallenWire": { "en": "Fallen wire", "it": "Cavo caduto" },
+ "vStayAway": { "en": "Stay away", "it": "Stai lontano" },
+ "vGetAdult": { "en": "Get an adult", "it": "Chiama un adulto" },
+ "vDontTouch": { "en": "Don't touch", "it": "Non toccare" },
+ "vMicrowave": { "en": "Microwave", "it": "Microonde" },
+ "vIsolateTest": { "en": "Isolate and test", "it": "Sezionare e verificare" },
+ "vElectrician": { "en": "Qualified electrician", "it": "Elettricista qualificato" },
+ "vPump": { "en": "Pump = battery", "it": "Pompa = batteria" },
+ "vSqueeze": { "en": "Narrow = resistor", "it": "Stretto = resistore" },
+ "vPush": { "en": "Push", "it": "Spinta" },
+ "vFlow": { "en": "Flow", "it": "Flusso" },
+ "vSlows": { "en": "Slows the flow", "it": "Rallenta il flusso" },
+ "vCopper": { "en": "Copper", "it": "Rame" },
+ "vPlastic": { "en": "Plastic", "it": "Plastica" },
+ "vOpen": { "en": "Open", "it": "Aperto" },
+ "vClosed": { "en": "Closed", "it": "Chiuso" },
+ "vVoltageQ": { "en": "Voltage", "it": "Tensione" },
+ "vCurrentQ": { "en": "Current", "it": "Corrente" },
+ "vResistanceQ": { "en": "Resistance", "it": "Resistenza" },
+ "vMorePush": { "en": "More push → more current", "it": "Più spinta → più corrente" },
+ "vMoreR": { "en": "More resistance → less current", "it": "Più resistenza → meno corrente" },
+ "vBrighter": { "en": "More current = brighter bulb", "it": "Più corrente = lampadina più luminosa" },
+ "vTapLetter": { "en": "Tap a letter to cover it", "it": "Tocca una lettera per coprirla" },
+ "vPowerIdea": { "en": "Power = how fast energy is used", "it": "Potenza = quanto velocemente si usa l'energia" },
+ "vMilli": { "en": "Like 1 m = 1000 mm", "it": "Come 1 m = 1000 mm" },
+ "vOnePath": { "en": "One path", "it": "Un solo percorso" },
+ "vTwoPaths": { "en": "Two paths", "it": "Due percorsi" },
+ "vLimits": { "en": "Limits the current", "it": "Limita la corrente" },
+ "vLongLeg": { "en": "Long leg = +", "it": "Gamba lunga = +" },
+ "vBroken": { "en": "Broken", "it": "Guasta" },
+ "vNoPath": { "en": "No complete path", "it": "Nessun percorso completo" },
+ "vSameV": { "en": "Same voltage", "it": "Stessa tensione" },
+ "vAcWave": {
+  "en": "AC changes direction 50 times a second (50 Hz).",
+  "it": "La CA cambia verso 50 volte al secondo (50 Hz)."
+ },
+ "vKnowledgeOnly": { "en": "Knowledge only: never for practice.", "it": "Solo da conoscere: mai per esercitarsi." },
+ "vOverload": { "en": "Too much current", "it": "Troppa corrente" },
+ "vLeak": { "en": "Leak to earth", "it": "Dispersione a terra" },
+ "vRules": { "en": "Ireland's wiring rules", "it": "Norme irlandesi per gli impianti" },
+ "vRegister": { "en": "Registers contractors", "it": "Registra le imprese" },
+ "vApprentice": { "en": "Apprenticeships", "it": "Apprendistati" },
+ "vAcross": { "en": "Probes across the part", "it": "Puntali ai capi del componente" },
+ "vThrough": { "en": "The current flows through the meter", "it": "La corrente attraversa il multimetro" },
+ "vPowerOff": { "en": "Battery disconnected", "it": "Batteria scollegata" },
+ "vStripper": { "en": "Wire stripper", "it": "Spellafili" },
+ "vCutters": { "en": "Side cutters", "it": "Tronchese" },
+ "vScrewdriver": { "en": "Insulated screwdriver", "it": "Cacciavite isolato" },
+ "vPliers": { "en": "Long-nose pliers", "it": "Pinza a becchi lunghi" },
+ "vOnResistor": { "en": "on the resistor", "it": "sul resistore" }
 }

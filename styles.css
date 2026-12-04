@@ -275,6 +275,103 @@ h1, h2 { line-height: 1.2; }
 .wire-blue .sw { background: #1f5fbf; }
 .wire-gy .sw { background: repeating-linear-gradient(90deg, #2e9d3a 0 6px, #f2d21b 6px 12px); }
 
+/* Pictures (visuals.js) */
+.visual { margin: 12px 0 14px; padding: 10px 8px 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.lesson .visual { margin: 8px 0 4px; padding: 4px 0 0; border: 0; }
+.lesson .sub { margin: 8px 0 0; font-size: 1rem; font-weight: 500; color: var(--muted); }
+.visual figcaption { margin-top: 6px; text-align: center; font-weight: 700; font-size: .95rem; color: #11512c; }
+.vis-svg { display: block; width: 100%; height: auto; max-height: 230px; overflow: visible; }
+.vis-svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.vis-svg .lbl { font-size: 12.5px; fill: var(--ink); }
+.vis-svg .lbl.small { font-size: 11px; }
+.vis-svg .lbl.tiny { font-size: 8px; font-weight: 700; }
+.vis-svg .lbl.bold { font-weight: 700; }
+.vis-svg .lbl.big { font-size: 15px; font-weight: 700; }
+.vis-svg .lbl.huge { font-size: 22px; font-weight: 800; }
+.vis-svg .lbl.mut { fill: var(--muted); }
+.vis-svg .lbl.red { fill: var(--bad); }
+.vis-svg .lbl.ok { fill: var(--ok); }
+.vis-svg .lbl.q { font-size: 26px; font-weight: 800; fill: #9aa8a1; }
+.vis-svg .w { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.vis-svg .w.thin { stroke-width: 1.5; }
+.vis-svg .w.mut { stroke: #c4cec9; }
+.vis-svg .w.live, .vis-svg .live { stroke: var(--bad); stroke-width: 3.5; }
+.vis-svg .cut { fill: #fff; }
+.vis-svg .plate { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.vis-svg .plate.thick { stroke-width: 5; }
+.vis-svg .r { fill: #f3d9a4; stroke: #8a5a00; stroke-width: 2; }
+.vis-svg .r.hi { fill: #ffc94d; stroke: #b07600; stroke-width: 2.5; }
+.vis-svg .bulb { fill: #eef1ef; stroke: var(--ink); stroke-width: 2; }
+.vis-svg .bulb.on { fill: #ffe066; }
+.vis-svg .bulb.broken { fill: #f2f2f2; stroke-dasharray: 4 3; }
+.vis-svg .glow { fill: #ffd84d; opacity: .55; }
+.vis-svg .glow.red { fill: #ff7a6b; opacity: .45; }
+.vis-svg .crack { stroke: var(--bad); stroke-width: 2; fill: none; }
+.vis-svg .meter { fill: #fff; stroke: var(--green); stroke-width: 2.5; }
+.vis-svg .mark { stroke: #fff; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.vis-svg .bolt { fill: var(--spark); stroke: var(--bad); stroke-width: 1.5; stroke-linejoin: round; }
+.vis-svg .node { fill: var(--ink); }
+.vis-svg .person circle, .vis-svg .pw { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.vis-svg .dev { fill: #f4f6f5; stroke: #7d8a84; stroke-width: 2; }
+.vis-svg .slot { fill: #49544f; }
+.vis-svg .brk { fill: #fff; stroke: #7d8a84; stroke-width: 1.5; }
+.vis-svg .rocker { fill: #fff; stroke: #7d8a84; stroke-width: 1.5; }
+.vis-svg .screen { fill: #e6f2ec; stroke: #7d8a84; stroke-width: 1; }
+.vis-svg .cable { fill: none; stroke: #49544f; stroke-width: 7; stroke-linecap: round; }
+.vis-svg .drop { fill: var(--water, #3b8fd9); }
+.vis-svg .warnsign { fill: var(--spark); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.vis-svg .pole { fill: #8d6e4e; }
+.vis-svg .ground { stroke: #9aa8a1; stroke-width: 2; }
+.vis-svg .arrow { fill: none; stroke: var(--ok); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.vis-svg .arrow.big { stroke: var(--spark); stroke-width: 4; }
+.vis-svg .lead { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.vis-svg .lead.red { stroke: var(--bad); }
+.vis-svg .dot { fill: var(--spark); stroke: #b07600; stroke-width: 1; }
+.vis-svg .dot.big { r: 4.5; }
+.vis-svg .dot.water { fill: #fff; stroke: none; }
+.vis-svg .pipe { fill: none; stroke: #3b8fd9; stroke-width: 14; stroke-linejoin: round; }
+.vis-svg .squeeze { fill: #7d8a84; }
+.vis-svg .pump { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+.vis-svg .copper { fill: #c8732a; }
+.vis-svg .plastic { fill: #c9d1cd; stroke: #8d9a93; }
+.vis-svg .rowhi { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; }
+.vis-svg .tri { fill: #fff7dc; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.vis-svg .tri-hi { fill: var(--spark); opacity: .7; }
+.vis-svg .tri-key { cursor: pointer; }
+.vis-svg .tri-hit { fill: transparent; }
+.vis-svg .tri-cover { fill: var(--green-2); }
+.vis-svg .tri-cover + .lbl { fill: #fff; }
+.vis-svg .milli { fill: #eef1ef; stroke: #7d8a84; }
+.vis-svg .milli-hi { fill: var(--spark); }
+.vis-svg .ledtri { fill: #ff7a6b; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.vis-svg .wave { fill: none; stroke: var(--bad); stroke-width: 3; }
+.vis-svg .wire { stroke-width: 9; stroke-linecap: round; }
+.vis-svg .wire.brown { stroke: var(--brown, #7b4a26); }
+.vis-svg .wire.blue { stroke: #1f5fbf; }
+.vis-svg .wire.green { stroke: #2e9d3a; }
+.vis-svg .wire.yellowdash { stroke: #f2d21b; stroke-dasharray: 10 10; stroke-linecap: butt; }
+.vis-svg .wire.grey { stroke: #c4cec9; }
+.vis-svg .term-c { fill: #eef1ef; stroke: #8d9a93; stroke-width: 2; }
+.vis-svg .book { fill: #e6f2ec; stroke: var(--green); stroke-width: 2.5; }
+.vis-svg .handle { fill: none; stroke: var(--bad); stroke-width: 7; stroke-linecap: round; }
+.vis-svg .handle-fill { fill: var(--bad); }
+.vis-svg .jaw { fill: none; stroke: #49544f; stroke-width: 4; stroke-linecap: round; }
+.vis-svg .shaft { stroke: #7d8a84; stroke-width: 4; stroke-linecap: round; }
+.vis-svg .insul { stroke: #c9d1cd; stroke-width: 12; stroke-linecap: round; }
+.vis-svg .copperw { stroke: #c8732a; stroke-width: 5; stroke-linecap: round; }
+
+/* Ohm explorer + triangle */
+.ex-ctl { display: grid; gap: 10px; margin-top: 8px; }
+.ex-ctl label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; font-weight: 600; font-size: .95rem; }
+.ex-ctl input[type=range] { grid-column: 1 / -1; width: 100%; height: 32px; accent-color: var(--green); }
+.ex-ctl b { color: var(--green); }
+.ex-out, .tri-out { text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--green); padding: 8px; background: var(--green-soft); border-radius: 10px; }
+.tri-out { margin-top: 4px; font-size: 1.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vis-svg animateMotion { display: none; }
+}
+
 /* Toast + modal */
 #toast {
   position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 60;
