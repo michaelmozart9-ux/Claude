@@ -1,0 +1,62 @@
+{
+ "_note": {
+  "en": "Extra UI text not in spark_content.json. Every entry has en and it.",
+  "it": "Testi aggiuntivi non presenti in spark_content.json. Ogni voce ha en e it."
+ },
+ "langToggle": { "en": "Italiano", "it": "English" },
+ "map": { "en": "Map", "it": "Mappa" },
+ "score": { "en": "Score", "it": "Punteggio" },
+ "levelFailed": { "en": "Level not passed", "it": "Livello non superato" },
+ "needPass": {
+  "en": "You need {n}% to pass. Read the lessons and try again.",
+  "it": "Ti serve il {n}% per superarlo. Rileggi le lezioni e riprova."
+ },
+ "outOfHearts": {
+  "en": "Out of hearts! Read the lessons again, then the level restarts.",
+  "it": "Vite finite! Rileggi le lezioni, poi il livello ricomincia."
+ },
+ "badgeEarned": { "en": "Badge earned", "it": "Distintivo ottenuto" },
+ "streakToast": { "en": "{n} in a row!", "it": "{n} di fila!" },
+ "unlockHint": { "en": "Pass Level {n} to unlock", "it": "Supera il livello {n} per sbloccare" },
+ "missionDone": { "en": "Mission complete! Great work.", "it": "Missione completata! Ottimo lavoro." },
+ "resetConfirm": {
+  "en": "Reset all progress? XP, badges and stars will be lost.",
+  "it": "Azzerare tutti i progressi? XP, distintivi e stelle andranno persi."
+ },
+ "cancel": { "en": "Cancel", "it": "Annulla" },
+ "miniGames": { "en": "Mini-games", "it": "Minigiochi" },
+ "disclaimer": {
+  "en": "Learning aid only, not an electrical qualification. Battery circuits only. No mains work.",
+  "it": "Solo un aiuto allo studio, non una qualifica elettrica. Solo circuiti a batteria. Nessun lavoro sulla rete elettrica."
+ },
+ "ohmTitle": { "en": "Ohm's challenge", "it": "Sfida di Ohm" },
+ "ohmIntro": {
+  "en": "Solve as many V = I × R sums as you can in 60 seconds.",
+  "it": "Risolvi più calcoli V = I × R che puoi in 60 secondi."
+ },
+ "time": { "en": "Time", "it": "Tempo" },
+ "best": { "en": "Best", "it": "Record" },
+ "timeUp": { "en": "Time's up!", "it": "Tempo scaduto!" },
+ "answerWas": { "en": "Answer: {n}", "it": "Risposta: {n}" },
+ "labTitle": { "en": "Circuit lab", "it": "Laboratorio dei circuiti" },
+ "labIntro": {
+  "en": "Switch between series and parallel, and change the resistors.",
+  "it": "Passa da serie a parallelo e cambia i resistori."
+ },
+ "series": { "en": "Series", "it": "Serie" },
+ "parallel": { "en": "Parallel", "it": "Parallelo" },
+ "totalR": { "en": "Total resistance", "it": "Resistenza totale" },
+ "addResistor": { "en": "Add resistor", "it": "Aggiungi resistore" },
+ "removeResistor": { "en": "Remove resistor", "it": "Togli resistore" },
+ "wireTitle": { "en": "Wire match", "it": "Abbina i fili" },
+ "wireIntro": {
+  "en": "Drag each wire to its terminal, or tap a wire and then a terminal.",
+  "it": "Trascina ogni filo sul suo morsetto, oppure tocca un filo e poi un morsetto."
+ },
+ "wireBrown": { "en": "Brown", "it": "Marrone" },
+ "wireBlue": { "en": "Blue", "it": "Blu" },
+ "wireGY": { "en": "Green/yellow", "it": "Giallo/verde" },
+ "termLine": { "en": "Line (live)", "it": "Fase" },
+ "termNeutral": { "en": "Neutral", "it": "Neutro" },
+ "termEarth": { "en": "Earth", "it": "Terra" }
+}

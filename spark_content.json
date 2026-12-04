@@ -1,0 +1,1036 @@
+{
+ "appName": {
+  "en": "Spark Academy",
+  "it": "Accademia Scintilla"
+ },
+ "ui": {
+  "start": {
+   "en": "Start",
+   "it": "Inizia"
+  },
+  "next": {
+   "en": "Next",
+   "it": "Avanti"
+  },
+  "check": {
+   "en": "Check",
+   "it": "Controlla"
+  },
+  "correct": {
+   "en": "Correct!",
+   "it": "Giusto!"
+  },
+  "wrong": {
+   "en": "Not quite",
+   "it": "Non proprio"
+  },
+  "retry": {
+   "en": "Try again",
+   "it": "Riprova"
+  },
+  "level": {
+   "en": "Level",
+   "it": "Livello"
+  },
+  "hearts": {
+   "en": "Hearts",
+   "it": "Vite"
+  },
+  "xp": {
+   "en": "XP",
+   "it": "XP"
+  },
+  "streak": {
+   "en": "Streak",
+   "it": "Serie"
+  },
+  "badges": {
+   "en": "Badges",
+   "it": "Distintivi"
+  },
+  "locked": {
+   "en": "Locked",
+   "it": "Bloccato"
+  },
+  "complete": {
+   "en": "Level complete",
+   "it": "Livello completato"
+  },
+  "reset": {
+   "en": "Reset progress",
+   "it": "Azzera i progressi"
+  },
+  "parent": {
+   "en": "Adult check: mission done",
+   "it": "Conferma adulto: missione completata"
+  }
+ },
+ "levels": [
+  {
+   "id": 1,
+   "title": {
+    "en": "Safety First",
+    "it": "Prima la sicurezza"
+   },
+   "pass": 100,
+   "badge": {
+    "en": "Safety Guardian",
+    "it": "Guardiano della sicurezza"
+   },
+   "lessons": [
+    {
+     "en": "Never touch mains wiring, sockets or fuse boards while learning.",
+     "it": "Non toccare mai l'impianto di rete, le prese o il quadro elettrico mentre impari."
+    },
+    {
+     "en": "\"Switched off\" does not prove something is dead. A qualified electrician must isolate and test.",
+     "it": "\"Spento\" non prova che non ci sia tensione. Un elettricista qualificato deve sezionare e verificare."
+    },
+    {
+     "en": "Water and electricity are a dangerous mix.",
+     "it": "Acqua ed elettricità sono una combinazione pericolosa."
+    },
+    {
+     "en": "Emergency: 112 or 999. Fallen wire: stay away and call ESB Networks, 1800 372 999.",
+     "it": "Emergenza: 112 o 999. Cavo caduto: stai lontano e chiama ESB Networks, 1800 372 999."
+    }
+   ],
+   "questions": [
+    {
+     "q": {
+      "en": "A light switch is off. Is the wiring safe to touch?",
+      "it": "L'interruttore della luce è spento. Si possono toccare i fili?"
+     },
+     "options": [
+      {
+       "en": "No",
+       "it": "No"
+      },
+      {
+       "en": "Yes",
+       "it": "Sì"
+      },
+      {
+       "en": "Only with dry hands",
+       "it": "Solo con le mani asciutte"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Parts can still be live.",
+      "it": "Alcune parti possono essere ancora in tensione."
+     }
+    },
+    {
+     "q": {
+      "en": "You see a fallen electricity wire. What do you do?",
+      "it": "Vedi un cavo elettrico caduto. Cosa fai?"
+     },
+     "options": [
+      {
+       "en": "Stay away and call ESB Networks",
+       "it": "Stai lontano e chiami ESB Networks"
+      },
+      {
+       "en": "Move it with a stick",
+       "it": "Lo sposti con un bastone"
+      },
+      {
+       "en": "Check if it is warm",
+       "it": "Controlli se è caldo"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Always assume it is live.",
+      "it": "Considera sempre che sia in tensione."
+     }
+    },
+    {
+     "q": {
+      "en": "Someone is getting a shock. What comes first?",
+      "it": "Qualcuno sta prendendo la scossa. Cosa fai per prima cosa?"
+     },
+     "options": [
+      {
+       "en": "Do not touch them; get an adult and call 112",
+       "it": "Non toccarlo; chiama un adulto e il 112"
+      },
+      {
+       "en": "Pull them by the arm",
+       "it": "Lo tiri per un braccio"
+      },
+      {
+       "en": "Throw water on them",
+       "it": "Gli butti dell'acqua"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Touching them can shock you too.",
+      "it": "Toccandolo puoi prendere la scossa anche tu."
+     }
+    },
+    {
+     "q": {
+      "en": "What can you safely practise on as a beginner?",
+      "it": "Su cosa può esercitarsi in sicurezza un principiante?"
+     },
+     "options": [
+      {
+       "en": "Small battery circuits",
+       "it": "Piccoli circuiti a batteria"
+      },
+      {
+       "en": "A house socket",
+       "it": "Una presa di casa"
+      },
+      {
+       "en": "An old microwave",
+       "it": "Un vecchio microonde"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Appliances can hold a dangerous charge.",
+      "it": "Gli elettrodomestici possono trattenere una carica pericolosa."
+     }
+    },
+    {
+     "q": {
+      "en": "Who proves a mains circuit is dead?",
+      "it": "Chi verifica che un circuito di rete non sia in tensione?"
+     },
+     "options": [
+      {
+       "en": "A qualified electrician, by testing",
+       "it": "Un elettricista qualificato, con una verifica"
+      },
+      {
+       "en": "Anyone who flips the switch",
+       "it": "Chiunque spenga l'interruttore"
+      },
+      {
+       "en": "The learner, by looking",
+       "it": "L'allievo, guardando"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "It must be isolated and tested.",
+      "it": "Va sezionato e verificato."
+     }
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": {
+    "en": "Electricity Basics",
+    "it": "Le basi dell'elettricità"
+   },
+   "pass": 80,
+   "badge": {
+    "en": "Spark Starter",
+    "it": "Prima scintilla"
+   },
+   "lessons": [
+    {
+     "en": "Voltage (V) is the push. Unit: volt.",
+     "it": "La tensione (V) è la spinta. Unità: volt."
+    },
+    {
+     "en": "Current (I) is the flow of charge. Unit: ampere (A).",
+     "it": "La corrente (I) è il flusso di carica. Unità: ampere (A)."
+    },
+    {
+     "en": "Resistance (R) opposes the flow. Unit: ohm (Ω).",
+     "it": "La resistenza (R) si oppone al flusso. Unità: ohm (Ω)."
+    },
+    {
+     "en": "Conductors (copper) let current pass; insulators (plastic) resist it.",
+     "it": "I conduttori (rame) lasciano passare la corrente; gli isolanti (plastica) la ostacolano."
+    }
+   ],
+   "questions": [
+    {
+     "q": {
+      "en": "What unit measures voltage?",
+      "it": "In quale unità si misura la tensione?"
+     },
+     "options": [
+      {
+       "en": "Volt",
+       "it": "Volt"
+      },
+      {
+       "en": "Ampere",
+       "it": "Ampere"
+      },
+      {
+       "en": "Ohm",
+       "it": "Ohm"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Voltage is measured in volts.",
+      "it": "La tensione si misura in volt."
+     }
+    },
+    {
+     "q": {
+      "en": "What unit measures current?",
+      "it": "In quale unità si misura la corrente?"
+     },
+     "options": [
+      {
+       "en": "Ampere",
+       "it": "Ampere"
+      },
+      {
+       "en": "Volt",
+       "it": "Volt"
+      },
+      {
+       "en": "Watt",
+       "it": "Watt"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Current is measured in amperes.",
+      "it": "La corrente si misura in ampere."
+     }
+    },
+    {
+     "q": {
+      "en": "What does resistance do?",
+      "it": "Cosa fa la resistenza?"
+     },
+     "options": [
+      {
+       "en": "Opposes current",
+       "it": "Si oppone alla corrente"
+      },
+      {
+       "en": "Creates voltage",
+       "it": "Crea tensione"
+      },
+      {
+       "en": "Stores water",
+       "it": "Immagazzina acqua"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Resistance limits the flow.",
+      "it": "La resistenza limita il flusso."
+     }
+    },
+    {
+     "q": {
+      "en": "Which is a good conductor?",
+      "it": "Quale è un buon conduttore?"
+     },
+     "options": [
+      {
+       "en": "Copper",
+       "it": "Rame"
+      },
+      {
+       "en": "Plastic",
+       "it": "Plastica"
+      },
+      {
+       "en": "Rubber",
+       "it": "Gomma"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Copper is used in cables.",
+      "it": "Il rame si usa nei cavi."
+     }
+    },
+    {
+     "q": {
+      "en": "For current to flow, a circuit must be...",
+      "it": "Perché la corrente scorra, il circuito deve essere..."
+     },
+     "options": [
+      {
+       "en": "Closed",
+       "it": "Chiuso"
+      },
+      {
+       "en": "Open",
+       "it": "Aperto"
+      },
+      {
+       "en": "Painted",
+       "it": "Verniciato"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "It needs a complete path.",
+      "it": "Serve un percorso completo."
+     }
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": {
+    "en": "Ohm's Law and Power",
+    "it": "Legge di Ohm e potenza"
+   },
+   "pass": 80,
+   "badge": {
+    "en": "Ohm Master",
+    "it": "Maestro di Ohm"
+   },
+   "lessons": [
+    {
+     "en": "Ohm's law: V = I × R, so I = V ÷ R and R = V ÷ I.",
+     "it": "Legge di Ohm: V = I × R, quindi I = V ÷ R e R = V ÷ I."
+    },
+    {
+     "en": "Power: P = V × I. Unit: watt (W).",
+     "it": "Potenza: P = V × I. Unità: watt (W)."
+    },
+    {
+     "en": "1 A = 1000 mA.",
+     "it": "1 A = 1000 mA."
+    }
+   ],
+   "questions": [
+    {
+     "q": {
+      "en": "9 V across 3 Ω. Current?",
+      "it": "9 V su 3 Ω. Corrente?"
+     },
+     "options": [
+      {
+       "en": "3 A",
+       "it": "3 A"
+      },
+      {
+       "en": "27 A",
+       "it": "27 A"
+      },
+      {
+       "en": "6 A",
+       "it": "6 A"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "I = 9 ÷ 3.",
+      "it": "I = 9 ÷ 3."
+     }
+    },
+    {
+     "q": {
+      "en": "2 A through 6 Ω. Voltage?",
+      "it": "2 A attraverso 6 Ω. Tensione?"
+     },
+     "options": [
+      {
+       "en": "12 V",
+       "it": "12 V"
+      },
+      {
+       "en": "3 V",
+       "it": "3 V"
+      },
+      {
+       "en": "8 V",
+       "it": "8 V"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "V = 2 × 6.",
+      "it": "V = 2 × 6."
+     }
+    },
+    {
+     "q": {
+      "en": "12 V and 4 A. Resistance?",
+      "it": "12 V e 4 A. Resistenza?"
+     },
+     "options": [
+      {
+       "en": "3 Ω",
+       "it": "3 Ω"
+      },
+      {
+       "en": "48 Ω",
+       "it": "48 Ω"
+      },
+      {
+       "en": "8 Ω",
+       "it": "8 Ω"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "R = 12 ÷ 4.",
+      "it": "R = 12 ÷ 4."
+     }
+    },
+    {
+     "q": {
+      "en": "6 V and 2 A. Power?",
+      "it": "6 V e 2 A. Potenza?"
+     },
+     "options": [
+      {
+       "en": "12 W",
+       "it": "12 W"
+      },
+      {
+       "en": "3 W",
+       "it": "3 W"
+      },
+      {
+       "en": "8 W",
+       "it": "8 W"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "P = 6 × 2.",
+      "it": "P = 6 × 2."
+     }
+    },
+    {
+     "q": {
+      "en": "How many mA is 0.02 A?",
+      "it": "Quanti mA sono 0,02 A?"
+     },
+     "options": [
+      {
+       "en": "20 mA",
+       "it": "20 mA"
+      },
+      {
+       "en": "2 mA",
+       "it": "2 mA"
+      },
+      {
+       "en": "200 mA",
+       "it": "200 mA"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "0.02 × 1000.",
+      "it": "0,02 × 1000."
+     }
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": {
+    "en": "Circuits",
+    "it": "I circuiti"
+   },
+   "pass": 80,
+   "badge": {
+    "en": "Circuit Builder",
+    "it": "Costruttore di circuiti"
+   },
+   "lessons": [
+    {
+     "en": "Series: one path. Resistances add up. Same current everywhere.",
+     "it": "Serie: un solo percorso. Le resistenze si sommano. Stessa corrente ovunque."
+    },
+    {
+     "en": "Parallel: several paths. Each branch gets the same voltage.",
+     "it": "Parallelo: più percorsi. Ogni ramo ha la stessa tensione."
+    },
+    {
+     "en": "An LED needs a resistor to limit its current, and only works one way round.",
+     "it": "Un LED richiede un resistore che limiti la corrente e funziona in un solo verso."
+    }
+   ],
+   "questions": [
+    {
+     "q": {
+      "en": "10 Ω and 20 Ω in series. Total?",
+      "it": "10 Ω e 20 Ω in serie. Totale?"
+     },
+     "options": [
+      {
+       "en": "30 Ω",
+       "it": "30 Ω"
+      },
+      {
+       "en": "10 Ω",
+       "it": "10 Ω"
+      },
+      {
+       "en": "200 Ω",
+       "it": "200 Ω"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "In series, add them.",
+      "it": "In serie si sommano."
+     }
+    },
+    {
+     "q": {
+      "en": "Two equal 10 Ω resistors in parallel. Total?",
+      "it": "Due resistori da 10 Ω in parallelo. Totale?"
+     },
+     "options": [
+      {
+       "en": "5 Ω",
+       "it": "5 Ω"
+      },
+      {
+       "en": "20 Ω",
+       "it": "20 Ω"
+      },
+      {
+       "en": "10 Ω",
+       "it": "10 Ω"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Two equal paths halve it.",
+      "it": "Due percorsi uguali la dimezzano."
+     }
+    },
+    {
+     "q": {
+      "en": "One lamp fails in a series circuit. The others...",
+      "it": "Si guasta una lampadina in un circuito in serie. Le altre..."
+     },
+     "options": [
+      {
+       "en": "Go out",
+       "it": "Si spengono"
+      },
+      {
+       "en": "Stay on",
+       "it": "Restano accese"
+      },
+      {
+       "en": "Get brighter",
+       "it": "Diventano più luminose"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "The only path is broken.",
+      "it": "L'unico percorso è interrotto."
+     }
+    },
+    {
+     "q": {
+      "en": "In parallel, each branch has...",
+      "it": "In parallelo, ogni ramo ha..."
+     },
+     "options": [
+      {
+       "en": "The same voltage",
+       "it": "La stessa tensione"
+      },
+      {
+       "en": "No voltage",
+       "it": "Nessuna tensione"
+      },
+      {
+       "en": "Always the same resistance",
+       "it": "Sempre la stessa resistenza"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Branches share the same two points.",
+      "it": "I rami condividono gli stessi due punti."
+     }
+    },
+    {
+     "q": {
+      "en": "Why put a resistor with an LED?",
+      "it": "Perché mettere un resistore con un LED?"
+     },
+     "options": [
+      {
+       "en": "To limit the current",
+       "it": "Per limitare la corrente"
+      },
+      {
+       "en": "To change its colour",
+       "it": "Per cambiarne il colore"
+      },
+      {
+       "en": "To add voltage",
+       "it": "Per aumentare la tensione"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Too much current damages the LED.",
+      "it": "Troppa corrente danneggia il LED."
+     }
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": {
+    "en": "Electricity in Ireland",
+    "it": "L'elettricità in Irlanda"
+   },
+   "pass": 80,
+   "badge": {
+    "en": "Irish Spark",
+    "it": "Scintilla irlandese"
+   },
+   "lessons": [
+    {
+     "en": "Household supply: 230 V AC, 50 Hz. This is for knowledge only, never for practice.",
+     "it": "Rete domestica: 230 V CA, 50 Hz. Solo da conoscere, mai per esercitarsi."
+    },
+    {
+     "en": "Single-phase colours: brown = line (live), blue = neutral, green/yellow = earth. Older wiring may differ.",
+     "it": "Colori monofase: marrone = fase, blu = neutro, giallo/verde = terra. Gli impianti vecchi possono differire."
+    },
+    {
+     "en": "An MCB protects against overload and short circuit. An RCD trips on earth leakage.",
+     "it": "L'interruttore magnetotermico (MCB) protegge da sovraccarico e cortocircuito. Il differenziale (RCD) scatta per dispersione a terra."
+    },
+    {
+     "en": "Rules: I.S. 10101. Safe Electric runs electrical contractor registration. SOLAS oversees apprenticeships.",
+     "it": "Norme: I.S. 10101. Safe Electric gestisce la registrazione delle imprese elettriche. SOLAS gestisce gli apprendistati."
+    }
+   ],
+   "questions": [
+    {
+     "q": {
+      "en": "Nominal household voltage in Ireland?",
+      "it": "Tensione domestica nominale in Irlanda?"
+     },
+     "options": [
+      {
+       "en": "230 V",
+       "it": "230 V"
+      },
+      {
+       "en": "110 V",
+       "it": "110 V"
+      },
+      {
+       "en": "400 V",
+       "it": "400 V"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Homes are supplied at 230 V.",
+      "it": "Le case sono alimentate a 230 V."
+     }
+    },
+    {
+     "q": {
+      "en": "What colour is earth?",
+      "it": "Di che colore è la terra?"
+     },
+     "options": [
+      {
+       "en": "Green and yellow",
+       "it": "Giallo e verde"
+      },
+      {
+       "en": "Blue",
+       "it": "Blu"
+      },
+      {
+       "en": "Brown",
+       "it": "Marrone"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Green/yellow is protective earth.",
+      "it": "Giallo/verde è la terra di protezione."
+     }
+    },
+    {
+     "q": {
+      "en": "What colour is neutral?",
+      "it": "Di che colore è il neutro?"
+     },
+     "options": [
+      {
+       "en": "Blue",
+       "it": "Blu"
+      },
+      {
+       "en": "Brown",
+       "it": "Marrone"
+      },
+      {
+       "en": "Green and yellow",
+       "it": "Giallo e verde"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Blue is neutral.",
+      "it": "Il blu è il neutro."
+     }
+    },
+    {
+     "q": {
+      "en": "Which device trips on earth leakage?",
+      "it": "Quale dispositivo scatta per dispersione a terra?"
+     },
+     "options": [
+      {
+       "en": "RCD",
+       "it": "Differenziale (RCD)"
+      },
+      {
+       "en": "Light switch",
+       "it": "Interruttore della luce"
+      },
+      {
+       "en": "Doorbell",
+       "it": "Campanello"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "An RCD detects leakage current.",
+      "it": "Il differenziale rileva la corrente di dispersione."
+     }
+    },
+    {
+     "q": {
+      "en": "What is I.S. 10101?",
+      "it": "Che cos'è I.S. 10101?"
+     },
+     "options": [
+      {
+       "en": "Ireland's wiring rules",
+       "it": "Le norme irlandesi per gli impianti"
+      },
+      {
+       "en": "A type of cable",
+       "it": "Un tipo di cavo"
+      },
+      {
+       "en": "A battery size",
+       "it": "Un formato di batteria"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "It is the National Rules for Electrical Installations.",
+      "it": "Sono le norme nazionali per gli impianti elettrici."
+     }
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": {
+    "en": "Tools and Multimeter",
+    "it": "Attrezzi e multimetro"
+   },
+   "pass": 80,
+   "badge": {
+    "en": "Meter Reader",
+    "it": "Lettore esperto"
+   },
+   "lessons": [
+    {
+     "en": "Practise only on battery circuits.",
+     "it": "Esercitati solo su circuiti a batteria."
+    },
+    {
+     "en": "Measure voltage in parallel (across the part).",
+     "it": "La tensione si misura in parallelo (ai capi del componente)."
+    },
+    {
+     "en": "Measure current in series. Never put a meter set to current straight across a battery.",
+     "it": "La corrente si misura in serie. Non collegare mai il multimetro in modalità corrente direttamente ai capi di una batteria."
+    },
+    {
+     "en": "Measure resistance with the power removed.",
+     "it": "La resistenza si misura senza alimentazione."
+    },
+    {
+     "en": "Know: wire stripper, side cutters, insulated screwdriver, long-nose pliers.",
+     "it": "Da conoscere: spellafili, tronchese, cacciavite isolato, pinza a becchi lunghi."
+    }
+   ],
+   "questions": [
+    {
+     "q": {
+      "en": "How is voltage measured?",
+      "it": "Come si misura la tensione?"
+     },
+     "options": [
+      {
+       "en": "In parallel",
+       "it": "In parallelo"
+      },
+      {
+       "en": "In series",
+       "it": "In serie"
+      },
+      {
+       "en": "Without touching the circuit points",
+       "it": "Senza toccare i punti del circuito"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Probes go across the part.",
+      "it": "I puntali vanno ai capi del componente."
+     }
+    },
+    {
+     "q": {
+      "en": "How is current measured?",
+      "it": "Come si misura la corrente?"
+     },
+     "options": [
+      {
+       "en": "In series",
+       "it": "In serie"
+      },
+      {
+       "en": "Across the battery",
+       "it": "Ai capi della batteria"
+      },
+      {
+       "en": "With the circuit open and meter away",
+       "it": "A circuito aperto senza multimetro"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "The current must pass through the meter.",
+      "it": "La corrente deve attraversare il multimetro."
+     }
+    },
+    {
+     "q": {
+      "en": "Before measuring resistance you should...",
+      "it": "Prima di misurare la resistenza devi..."
+     },
+     "options": [
+      {
+       "en": "Remove the power",
+       "it": "Togliere l'alimentazione"
+      },
+      {
+       "en": "Add a second battery",
+       "it": "Aggiungere una batteria"
+      },
+      {
+       "en": "Wet the probes",
+       "it": "Bagnare i puntali"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "Power gives wrong readings and can damage the meter.",
+      "it": "L'alimentazione falsa la lettura e può danneggiare lo strumento."
+     }
+    },
+    {
+     "q": {
+      "en": "Which tool removes insulation?",
+      "it": "Quale attrezzo toglie l'isolante?"
+     },
+     "options": [
+      {
+       "en": "Wire stripper",
+       "it": "Spellafili"
+      },
+      {
+       "en": "Hammer",
+       "it": "Martello"
+      },
+      {
+       "en": "Tape measure",
+       "it": "Metro a nastro"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "It strips without cutting the copper.",
+      "it": "Toglie la guaina senza tagliare il rame."
+     }
+    },
+    {
+     "q": {
+      "en": "A 4.5 V pack, LED dropping 2 V, 330 Ω resistor. Current is about...",
+      "it": "Pacco da 4,5 V, LED con 2 V, resistore da 330 Ω. La corrente è circa..."
+     },
+     "options": [
+      {
+       "en": "7.6 mA",
+       "it": "7,6 mA"
+      },
+      {
+       "en": "14 mA",
+       "it": "14 mA"
+      },
+      {
+       "en": "76 mA",
+       "it": "76 mA"
+      }
+     ],
+     "answer": 0,
+     "why": {
+      "en": "(4.5 - 2) ÷ 330 = 0.0076 A.",
+      "it": "(4,5 - 2) ÷ 330 = 0,0076 A."
+     }
+    }
+   ]
+  }
+ ],
+ "finalMission": {
+  "title": {
+   "en": "Final Mission: light an LED",
+   "it": "Missione finale: accendi un LED"
+  },
+  "steps": [
+   {
+    "en": "With a supervising adult: 4.5 V battery pack, breadboard, LED, 330 Ω resistor, switch.",
+    "it": "Con un adulto che controlla: pacco batterie da 4,5 V, breadboard, LED, resistore da 330 Ω, interruttore."
+   },
+   {
+    "en": "Draw the circuit first.",
+    "it": "Prima disegna il circuito."
+   },
+   {
+    "en": "Build it with the battery disconnected.",
+    "it": "Montalo con la batteria scollegata."
+   },
+   {
+    "en": "Connect the battery and use the switch. Never join the battery terminals directly.",
+    "it": "Collega la batteria e usa l'interruttore. Non unire mai direttamente i poli."
+   },
+   {
+    "en": "Measure the voltage across the LED, then explain why the resistor is there.",
+    "it": "Misura la tensione ai capi del LED, poi spiega a cosa serve il resistore."
+   }
+  ]
+ }
+}
