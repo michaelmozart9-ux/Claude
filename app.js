@@ -40,7 +40,7 @@
   let timer = null;
   let streakPop = false;
   let drag = null;
-  let suppressClickUntil = 0;
+  let suppressClick = 0; // time of the drop; swallows only the click that ends a drag
 
   /* ---------- storage ---------- */
   function defaults() {
@@ -269,7 +269,7 @@
         <div class="card diagram">${labSvg(vals, l.mode)}</div>
         <div class="total"><small>${E('totalR')}</small><b id="labTotal">${num(total, 1)} Ω</b><code>${formula}</code></div>
         <div class="resistors">${rows}</div>
-        <div class="actions">
+        <div class="actions split">
           <button type="button" class="btn ghost" data-act="labRemove"${vals.length <= 2 ? ' disabled' : ''}>${E('removeResistor')}</button>
           <button type="button" class="btn" data-act="labAdd"${vals.length >= 4 ? ' disabled' : ''}>${E('addResistor')}</button>
         </div>`;
@@ -604,7 +604,11 @@
   /* ---------- events ---------- */
   document.addEventListener('click', (e) => {
     if (!C) return;
-    if (Date.now() < suppressClickUntil) return;
+    if (suppressClick) {
+      const recent = Date.now() - suppressClick < 1000;
+      suppressClick = 0;
+      if (recent) return;
+    }
     const el = e.target.closest('[data-act]');
     if (!el || el.disabled) return;
     const fn = A[el.dataset.act];
@@ -625,6 +629,7 @@
 
   // Drag and drop for Wire match (pointer events: works with touch and mouse).
   document.addEventListener('pointerdown', (e) => {
+    suppressClick = 0; // a new press: the next click is a real tap
     if (view.name !== 'wire') return;
     const chipEl = e.target.closest('.chip[data-wire]');
     if (!chipEl || chipEl.disabled) return;
@@ -653,7 +658,7 @@
     drag = null;
     if (!d.ghost) return;
     d.ghost.remove();
-    suppressClickUntil = Date.now() + 400;
+    suppressClick = Date.now();
     if (!cancelled) {
       const under = document.elementFromPoint(e.clientX, e.clientY);
       const zone = under && under.closest('[data-term]');
